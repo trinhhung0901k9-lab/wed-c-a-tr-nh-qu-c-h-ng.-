@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ Chí Minh — Giới Thiệu Lịch Sử Việt Nam</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --sand: #f1e8d8;
+      --card: #fffdf8;
+      --ink: #1e1612;
+      --muted: #5d4f45;
+      --crimson: #9e2a2b;
+      --crimson-dark: #781c1d;
+      --gold: #d4a13e;
+      --teal: #1d4e56;
+      --border: rgba(93, 79, 69, 0.2);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.65rem;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem;
+    }
+    .brand svg { color: var(--crimson); }
+    nav { display: flex; gap: 1.1rem; flex-wrap: wrap; align-items: center; }
+    nav a {
+      text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 500;
+    }
+    nav a:hover { color: var(--crimson); }
+    .nav-cta {
+      background: var(--crimson); color: #fff !important;
+      padding: 0.42rem 0.95rem; border-radius: 999px;
+    }
+
+    .hero {
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 80% 30%, #4d1b1a 0%, #241611 55%, #162b30 100%);
+      color: #faf6ee; padding: 4.5rem 0 4rem;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; align-items: center;
+    }
+    .badge {
+      display: inline-block; padding: 0.32rem 0.85rem; border-radius: 999px;
+      background: rgba(212, 161, 62, 0.16); border: 1px solid rgba(212, 161, 62, 0.45);
+      color: #f6d992; font-size: 0.82rem; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.15; margin: 0 0 1rem;
+    }
+    .hero h1 span { color: #f3c669; }
+    .hero p { color: rgba(250, 246, 238, 0.86); max-width: 620px; margin: 0 0 1.5rem; }
+    .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; border: 1px solid transparent; border-radius: 999px;
+      padding: 0.72rem 1.35rem; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; text-decoration: none; transition: 0.2s;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: var(--crimson-dark); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1); color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .hero-drum { display: grid; place-items: center; opacity: 0.92; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 2.2rem;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius); padding: 0.85rem 1rem;
+    }
+    .stat strong { display: block; font-size: 1.4rem; color: #f3c669; }
+    .stat span { font-size: 0.8rem; color: rgba(250, 246, 238, 0.82); }
+
+    .section { padding: 3.8rem 0; }
+    .section-alt { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-dark { background: var(--ink); color: #faf6ee; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 2.2rem; }
+    .sec-head small {
+      color: var(--crimson); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .section-dark .sec-head small { color: #f3c669; }
+    .sec-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0.35rem 0 0.5rem;
+    }
+    .sec-head p { margin: 0; color: var(--muted); }
+    .section-dark .sec-head p { color: rgba(250, 246, 238, 0.75); }
+
+    .quote-box {
+      background: var(--card); border-left: 4px solid var(--crimson);
+      border-radius: var(--radius); padding: 1.35rem 1.6rem;
+      text-align: center; box-shadow: 0 6px 20px rgba(30, 22, 18, 0.06);
+      margin-top: 2rem;
+    }
+    .quote-box p { font-family: Georgia, serif; font-style: italic; font-size: 1.25rem; margin: 0 0 0.35rem; }
+    .quote-box span { font-size: 0.88rem; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(30, 22, 18, 0.05);
+    }
+    .era-card { cursor: pointer; text-align: left; transition: transform 0.2s, border-color 0.2s; }
+    .era-card:hover { transform: translateY(-3px); border-color: var(--crimson); }
+    .tag {
+      align-self: flex-start; font-size: 0.76rem; font-weight: 700;
+      padding: 0.22rem 0.65rem; border-radius: 999px;
+      background: rgba(158, 42, 43, 0.1); color: var(--crimson);
+    }
+    .card h3 { font-family: Georgia, serif; font-size: 1.15rem; margin: 0.2rem 0 0; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); flex: 1; }
+
+    .controls {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem; margin-bottom: 1.4rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .search-input {
+      width: 100%; padding: 0.7rem 0.95rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); font-size: 0.95rem;
+    }
+    .pills, .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tabs { justify-content: center; margin-bottom: 1.6rem; }
+    .pill {
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.84rem;
+      font-weight: 500; cursor: pointer;
+    }
+    .pill.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .section-dark .pill {
+      background: rgba(255, 255, 255, 0.08); color: #faf6ee; border-color: rgba(255, 255, 255, 0.2);
+    }
+    .section-dark .pill.active { background: #f3c669; color: var(--ink); border-color: #f3c669; }
+
+    .timeline { position: relative; padding-left: 1.9rem; display: grid; gap: 1rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 3px;
+      background: linear-gradient(180deg, var(--crimson), var(--gold), var(--teal));
+    }
+    .t-item {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem 1.35rem;
+    }
+    .t-item::before {
+      content: ""; position: absolute; left: -1.9rem; top: 1.35rem;
+      width: 15px; height: 15px; margin-left: 2px; border-radius: 50%;
+      background: #fff; border: 4px solid var(--crimson);
+    }
+    .t-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .year-badge {
+      background: var(--ink); color: #f3c669; font-size: 0.8rem; font-weight: 700;
+      padding: 0.2rem 0.65rem; border-radius: 999px;
+    }
+    .t-foot {
+      margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+    .detail-btn {
+      background: rgba(158, 42, 43, 0.1); color: var(--crimson);
+      border: 1px solid rgba(158, 42, 43, 0.25); border-radius: 999px;
+      padding: 0.38rem 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .detail-btn:hover { background: var(--crimson); color: #fff; }
+
+    .dark-card {
+      background: #2b201a; border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius); padding: 1.3rem;
+    }
+    .dark-card .tag { background: rgba(243, 198, 105, 0.15); color: #f3c669; }
+    .dark-card h3 { color: #fff; font-family: Georgia, serif; margin: 0.5rem 0; }
+    .dark-card p { color: rgba(250, 246, 238, 0.78); font-size: 0.9rem; margin: 0; }
+    .dark-card blockquote {
+      margin: 0.75rem 0 0; padding: 0.65rem 0.85rem; border-left: 3px solid var(--gold);
+      background: rgba(0, 0, 0, 0.25); font-style: italic; font-size: 0.86rem; color: #f8e6bd;
+    }
+
+    .quiz-box {
+      max-width: 720px; margin: auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem;
+      box-shadow: 0 10px 28px rgba(30, 22, 18, 0.08);
+    }
+    .quiz-opts { display: grid; gap: 0.65rem; margin: 1rem 0; }
+    .q-opt {
+      text-align: left; padding: 0.8rem 1rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-size: 0.94rem;
+    }
+    .q-opt.correct { background: #e7f6ec; border-color: #2c7a4b; color: #164b2c; font-weight: 600; }
+    .q-opt.wrong { background: #fdecec; border-color: #c23934; color: #7b1a16; }
+    .q-feedback {
+      background: var(--sand); padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.9rem;
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(20, 14, 11, 0.72);
+      display: grid; place-items: center; padding: 1rem; z-index: 100;
+    }
+    .modal-bg[hidden] { display: none; }
+    .modal {
+      position: relative; width: min(640px, 100%); max-height: 85vh; overflow-y: auto;
+      background: var(--card); border-radius: var(--radius); padding: 1.75rem;
+    }
+    .modal-close {
+      position: absolute; top: 0.9rem; right: 0.9rem; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid var(--border); background: var(--bg); cursor: pointer;
+    }
+    .modal blockquote {
+      margin: 1rem 0; padding: 0.85rem 1rem; background: var(--sand);
+      border-left: 4px solid var(--crimson); font-style: italic;
+    }
+
+    footer {
+      background: #17110d; color: rgba(250, 246, 238, 0.75);
+      text-align: center; padding: 2rem 1rem; font-size: 0.88rem;
+    }
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-drum { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="7" fill="currentColor"/>
+          <path d="M32 6 L34 20 L32 23 L30 20 Z M32 58 L34 44 L32 41 L30 44 Z M6 32 L20 30 L23 32 L20 34 Z M58 32 L44 30 L41 32 L44 34 Z" fill="currentColor"/>
+        </svg>
+        <span>Hồ Chí Minh</span>
+      </a>
+      <nav>
+        <a href="#thoi-ky">7 Thời Kỳ</a>
+        <a href="#dong-thoi-gian">Dòng Thời Gian</a>
+        <a href="#danh-nhan">Danh Nhân</a>
+        <a href="#di-san">Chiến Công &amp; Di Sản</a>
+        <a href="#trac-nghiem" class="nav-cta">Trắc Nghiệm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge">Hồ Chí Minh · Lịch sử Việt Nam 2879 TCN — Hiện đại</span>
+            <h1>Dòng Chảy Lịch Sử<br /><span>Đất Nước Việt Nam</span></h1>
+            <p>Khám phá hơn 4.000 năm dựng nước, giữ nước và bồi đắp nền văn hiến rực rỡ — từ buổi bình minh Văn Lang – Âu Lạc đến kỷ nguyên độc lập, thống nhất và đổi mới.</p>
+            <div class="actions">
+              <a href="#dong-thoi-gian" class="btn btn-primary">Khám phá dòng thời gian</a>
+              <a href="#trac-nghiem" class="btn btn-outline">Thử tài Sử Việt</a>
+            </div>
+          </div>
+          <div class="hero-drum" aria-hidden="true">
+            <svg viewBox="0 0 220 220" width="210" height="210" fill="none">
+              <circle cx="110" cy="110" r="102" stroke="#d4a13e" stroke-width="2" stroke-opacity="0.5"/>
+              <circle cx="110" cy="110" r="82" stroke="#d4a13e" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <circle cx="110" cy="110" r="56" stroke="#f3c669" stroke-width="2"/>
+              <circle cx="110" cy="110" r="22" fill="#f3c669" fill-opacity="0.9"/>
+              <g stroke="#f3c669" stroke-width="3" stroke-linecap="round">
+                <line x1="110" y1="22" x2="110" y2="54"/><line x1="110" y1="166" x2="110" y2="198"/>
+                <line x1="22" y1="110" x2="54" y2="110"/><line x1="166" y1="110" x2="198" y2="110"/>
+                <line x1="48" y1="48" x2="70" y2="70"/><line x1="150" y1="150" x2="172" y2="172"/>
+                <line x1="172" y1="48" x2="150" y2="70"/><line x1="70" y1="150" x2="48" y2="172"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>4.000+</strong><span>Năm dựng nước &amp; giữ nước</span></div>
+          <div class="stat"><strong>7</strong><span>Thời kỳ lịch sử trọng đại</span></div>
+          <div class="stat"><strong>14+</strong><span>Mốc son biên niên tiêu biểu</span></div>
+          <div class="stat"><strong>4</strong><span>Áng thiên cổ hùng văn</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="quote-box">
+        <p>“Dân ta phải biết sử ta, cho tường gốc tích nước nhà Việt Nam.”</p>
+        <span>— Chủ tịch Hồ Chí Minh · Lịch sử nước ta (1942)</span>
+      </div>
+    </div>
+
+    <section class="section" id="thoi-ky">
+      <div class="container">
+        <div class="sec-head">
+          <small>Tiến trình lịch sử</small>
+          <h2>Bảy Thời Kỳ Trọng Đại Của Dân Tộc</h2>
+          <p>Nhấn vào một thời kỳ bất kỳ để lọc nhanh các mốc sự kiện trên dòng thời gian.</p>
+        </div>
+        <div class="grid" id="erasGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="dong-thoi-gian">
+      <div class="container">
+        <div class="sec-head">
+          <small>Biên niên sử tương tác</small>
+          <h2>Dòng Thời Gian Lịch Sử Việt Nam</h2>
+          <p>Tìm kiếm theo năm, sự kiện, nhân vật hoặc lọc theo từng thời kỳ.</p>
+        </div>
+        <div class="controls">
+          <input class="search-input" id="searchInput" type="search" placeholder="Tìm kiếm (vd: Bạch Đằng, Quang Trung, 1945, Lý Thường Kiệt)..." />
+          <div class="pills" id="eraPills"></div>
+        </div>
+        <p id="timelineCount" style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;"></p>
+        <div class="timeline" id="timelineList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="danh-nhan">
+      <div class="container">
+        <div class="sec-head">
+          <small>Hào khí ngàn năm</small>
+          <h2>Danh Nhân &amp; Anh Hùng Dân Tộc</h2>
+          <p>Những nhân vật kiệt xuất làm rạng danh non sông Đại Việt và Việt Nam.</p>
+        </div>
+        <div class="tabs" id="figureTabs">
+          <button class="pill active" data-role="all">Tất cả</button>
+          <button class="pill" data-role="anh-hung">Anh hùng giải phóng</button>
+          <button class="pill" data-role="danh-tuong">Danh tướng</button>
+          <button class="pill" data-role="minh-quan">Minh quân</button>
+          <button class="pill" data-role="van-hoa">Danh nhân văn hóa</button>
+        </div>
+        <div class="grid" id="figuresGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="di-san">
+      <div class="container">
+        <div class="sec-head">
+          <small>Bản sắc &amp; Sức mạnh</small>
+          <h2>Chiến Công Hiển Hách &amp; Di Sản Văn Hiến</h2>
+          <p>Khám phá những trận đánh bước ngoặt, di sản và áng thiên cổ hùng văn của dân tộc.</p>
+        </div>
+        <div class="tabs" id="dualTabs">
+          <button class="pill active" data-panel="battles">Trận đánh bước ngoặt</button>
+          <button class="pill" data-panel="heritage">Di sản văn hóa</button>
+          <button class="pill" data-panel="literature">Tác phẩm bất hủ</button>
+        </div>
+        <div class="grid" id="dualGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="trac-nghiem">
+      <div class="container">
+        <div class="sec-head">
+          <small>Ôn tập kiến thức</small>
+          <h2>Thử Tài Sử Việt</h2>
+          <p>Trả lời 8 câu hỏi trắc nghiệm nhanh về các mốc son lịch sử Việt Nam.</p>
+        </div>
+        <div class="quiz-box" id="quizBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="modalBg" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 0.4rem;"><strong>Hồ Chí Minh</strong> — Trang giới thiệu tổng quan Lịch sử Việt Nam</p>
+      <p style="margin:0;">“Nước Việt Nam là một, dân tộc Việt Nam là một. Sông có thể cạn, núi có thể mòn, song chân lý ấy không bao giờ thay đổi.”</p>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {
+      eras: [
+        { id: "hong-bang", name: "Hồng Bàng & Văn Lang – Âu Lạc", period: "2879 – 179 TCN", summary: "Các Vua Hùng dựng nước Văn Lang, văn hóa Đông Sơn và nước Âu Lạc với thành Cổ Loa." },
+        { id: "bac-thuoc", name: "Thời Bắc Thuộc & Khởi Nghĩa", period: "179 TCN – 938", summary: "Đấu tranh giành độc lập qua các cuộc khởi nghĩa Hai Bà Trưng, Bà Triệu, Lý Bí." },
+        { id: "ngo-dinh-le", name: "Ngô – Đinh – Tiền Lê", period: "939 – 1009", summary: "Ngô Quyền mở nền tự chủ, Đinh Bộ Lĩnh lập nước Đại Cồ Việt, Lê Hoàn phá Tống." },
+        { id: "ly-tran-ho", name: "Lý – Trần – Hồ (Đại Việt)", period: "1009 – 1407", summary: "Định đô Thăng Long, Quốc Tử Giám, ba lần đại thắng Nguyên–Mông và cải cách nhà Hồ." },
+        { id: "le-so", name: "Lê Sơ – Trịnh Nguyễn", period: "1418 – 1788", summary: "Khởi nghĩa Lam Sơn, thời Hồng Đức thịnh trị và công cuộc mở cõi phương Nam." },
+        { id: "tay-son-nguyen", name: "Tây Sơn & Triều Nguyễn", period: "1771 – 1945", summary: "Quang Trung đại phá quân Thanh, triều Nguyễn đặt quốc hiệu Việt Nam và phong trào chống Pháp." },
+        { id: "hien-dai", name: "Độc Lập, Thống Nhất & Đổi Mới", period: "1930 – Nay", summary: "Cách mạng Tháng Tám 1945, Điện Biên Phủ 1954, thống nhất 1975 và Đổi Mới 1986." }
+      ],
+      events: [
+        {
+          id: "van-lang", year: "2879 – 258 TCN", eraId: "hong-bang", eraLabel: "Hồng Bàng & Văn Lang – Âu Lạc",
+          title: "Các Vua Hùng dựng nước Văn Lang", figures: "Các Vua Hùng, Lạc Hầu, Lạc Tướng",
+          summary: "Nhà nước sơ khai đầu tiên hình thành trên lưu vực sông Hồng, đặt kinh đô tại Phong Châu (Phú Thọ) với nền văn hóa Đông Sơn.",
+          details: "Cư dân Lạc Việt liên kết trị thủy, phát triển nông nghiệp lúa nước và đúc trống đồng Đông Sơn — biểu tượng rực rỡ của văn minh Việt cổ.",
+          quote: "“Các Vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước.” — Hồ Chí Minh"
+        },
+        {
+          id: "au-lac", year: "257 – 179 TCN", eraId: "hong-bang", eraLabel: "Hồng Bàng & Văn Lang – Âu Lạc",
+          title: "An Dương Vương lập nước Âu Lạc và xây thành Cổ Loa", figures: "Thục Phán (An Dương Vương), Cao Lỗ",
+          summary: "Hợp nhất Âu Việt – Lạc Việt, dời đô về đồng bằng và xây tòa thành xoáy trôn ốc Cổ Loa cùng nỏ liên châu.",
+          details: "Thành Cổ Loa là công trình quân sự – kinh đô quy mô lớn thời cổ đại, kết hợp hào nước tự nhiên với lũy đất ba vòng kiên cố."
+        },
+        {
+          id: "hai-ba-trung", year: "40 – 43", eraId: "bac-thuoc", eraLabel: "Thời Bắc Thuộc & Khởi Nghĩa",
+          title: "Khởi nghĩa Hai Bà Trưng", figures: "Trưng Trắc, Trưng Nhị",
+          summary: "Hai Bà Trưng dựng cờ khởi nghĩa tại Hát Môn, đánh đuổi Thái thú Tô Định và giành quyền tự chủ trong 3 năm.",
+          details: "Trưng Trắc lên ngôi vua đóng đô ở Mê Linh, khẳng định tinh thần bất khuất và vai trò lớn lao của phụ nữ Việt Nam.",
+          quote: "“Một xin rửa sạch nước thù / Hai xin đem lại nghiệp xưa họ Hùng...”"
+        },
+        {
+          id: "van-xuan", year: "544 – 602", eraId: "bac-thuoc", eraLabel: "Thời Bắc Thuộc & Khởi Nghĩa",
+          title: "Lý Nam Đế dựng nước Vạn Xuân", figures: "Lý Bí, Triệu Quang Phục",
+          summary: "Lý Bí đánh đuổi quân Lương, lên ngôi Hoàng đế năm 544 và đặt quốc hiệu là Vạn Xuân.",
+          details: "Việc xưng Hoàng đế, đặt niên hiệu Thiên Đức và đúc tiền riêng thể hiện ý thức độc lập ngang hàng với phương Bắc."
+        },
+        {
+          id: "bach-dang-938", year: "938", eraId: "ngo-dinh-le", eraLabel: "Ngô – Đinh – Tiền Lê",
+          title: "Chiến thắng Bạch Đằng 938 — Chấm dứt ngàn năm Bắc thuộc", figures: "Ngô Quyền",
+          summary: "Ngô Quyền dùng trận địa cọc gỗ bịt sắt lợi dụng thủy triều đánh tan thủy quân Nam Hán.",
+          details: "Năm 939, Ngô Quyền xưng vương tại Cổ Loa, mở ra kỷ nguyên độc lập tự chủ lâu dài cho dân tộc."
+        },
+        {
+          id: "dai-co-viet", year: "968 – 981", eraId: "ngo-dinh-le", eraLabel: "Ngô – Đinh – Tiền Lê",
+          title: "Đinh Tiên Hoàng lập Đại Cồ Việt & Lê Hoàn phá Tống", figures: "Đinh Bộ Lĩnh, Lê Hoàn",
+          summary: "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, đóng đô Hoa Lư (968); đến năm 981, Lê Hoàn đánh bại quân Tống xâm lược lần thứ nhất.",
+          details: "Nhà Đinh thống nhất quốc gia tập quyền và phát hành tiền Thái Bình hưng bảo; nhà Tiền Lê giữ vững bờ cõi và khuyến nông."
+        },
+        {
+          id: "thang-long-1010", year: "1010", eraId: "ly-tran-ho", eraLabel: "Lý – Trần – Hồ (Đại Việt)",
+          title: "Lý Thái Tổ ban Chiếu dời đô về Thăng Long", figures: "Lý Công Uẩn (Lý Thái Tổ)",
+          summary: "Chuyển kinh đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long, mở đầu thời đại văn minh Đại Việt.",
+          details: "Triều Lý đổi quốc hiệu thành Đại Việt (1054), dựng Văn Miếu (1070), mở Quốc Tử Giám (1076) và ban hành bộ luật Hình thư.",
+          quote: "“Huống gì thành Đại La, kinh đô cũ của Cao Vương: ở vào nơi trung tâm trời đất, được cái thế rồng cuộn hổ ngồi...”"
+        },
+        {
+          id: "nhu-nguyet", year: "1077", eraId: "ly-tran-ho", eraLabel: "Lý – Trần – Hồ (Đại Việt)",
+          title: "Lý Thường Kiệt và phòng tuyến sông Như Nguyệt", figures: "Lý Thường Kiệt",
+          summary: "Đánh bại đại quân nhà Tống trên phòng tuyến sông Cầu, gắn liền với bài thơ thần Nam quốc sơn hà.",
+          details: "Chiến lược 'tiên phát chế nhân' kết hợp phòng ngự chủ động đã bảo toàn độc lập Đại Việt.",
+          quote: "“Nam quốc sơn hà Nam đế cư / Tiệt nhiên định phận tại thiên thư...”"
+        },
+        {
+          id: "nguyen-mong", year: "1258, 1285, 1288", eraId: "ly-tran-ho", eraLabel: "Lý – Trần – Hồ (Đại Việt)",
+          title: "Nhà Trần ba lần đại thắng quân Nguyên – Mông", figures: "Trần Nhân Tông, Trần Quốc Tuấn, Trần Quang Khải",
+          summary: "Quân dân Đại Việt ba lần đánh bại đế chế Nguyên – Mông hùng mạnh với đỉnh cao là đại thắng Bạch Đằng năm 1288.",
+          details: "Hội nghị Diên Hồng thể hiện ý chí toàn dân đồng lòng 'Sát Thát', hun đúc Hào khí Đông A bất diệt.",
+          quote: "“Dẫu cho trăm thân này phơi ngoài nội cỏ, nghìn xác này gói trong da ngựa, ta cũng cam lòng.” — Hịch tướng sĩ"
+        },
+        {
+          id: "lam-son", year: "1418 – 1428", eraId: "le-so", eraLabel: "Lê Sơ – Trịnh Nguyễn",
+          title: "Khởi nghĩa Lam Sơn và Bình Ngô đại cáo", figures: "Lê Lợi, Nguyễn Trãi, Lê Lai",
+          summary: "Sau 10 năm kháng chiến gian khổ, nghĩa quân Lam Sơn quét sạch quân Minh, lập nên triều Lê Sơ.",
+          details: "Nguyễn Trãi soạn thảo Bình Ngô đại cáo (1428), bản tuyên ngôn khẳng định nền văn hiến lâu đời và chủ quyền Đại Việt.",
+          quote: "“Việc nhân nghĩa cốt ở yên dân / Quân điếu phạt trước lo trừ bạo...”"
+        },
+        {
+          id: "hong-duc-mo-coi", year: "1460 – Thế kỷ XVIII", eraId: "le-so", eraLabel: "Lê Sơ – Trịnh Nguyễn",
+          title: "Hồng Đức thịnh trị & Công cuộc mở cõi phương Nam", figures: "Lê Thánh Tông, Nguyễn Hoàng, Nguyễn Hữu Cảnh",
+          summary: "Triều Lê Thánh Tông ban hành Bộ luật Hồng Đức; các chúa Nguyễn mở rộng lãnh thổ vào Gia Định (1698) và xác lập chủ quyền Hoàng Sa – Trường Sa.",
+          details: "Đặt nền móng pháp trị tiến bộ thời phong kiến và hoàn chỉnh dần dải đất hình chữ S từ Bắc chí Nam."
+        },
+        {
+          id: "tay-son-1789", year: "1789", eraId: "tay-son-nguyen", eraLabel: "Tây Sơn & Triều Nguyễn",
+          title: "Quang Trung đại phá 29 vạn quân Thanh (Tết Kỷ Dậu)", figures: "Nguyễn Huệ (Quang Trung), Ngô Thì Nhậm",
+          summary: "Cuộc hành quân thần tốc giải phóng Thăng Long mùng 5 Tết Kỷ Dậu 1789 sau chiến thắng Ngọc Hồi – Đống Đa.",
+          details: "Trước đó năm 1785, Nguyễn Huệ cũng đánh tan 5 vạn quân Xiêm tại Rạch Gầm – Xoài Mút.",
+          quote: "“Đánh cho sử tri Nam quốc anh hùng chi hữu chủ.”"
+        },
+        {
+          id: "trieu-nguyen", year: "1802 – 1945", eraId: "tay-son-nguyen", eraLabel: "Tây Sơn & Triều Nguyễn",
+          title: "Triều Nguyễn & Phong trào yêu nước chống Pháp", figures: "Gia Long, Minh Mạng, Phan Đình Phùng, Phan Bội Châu",
+          summary: "Năm 1804 lần đầu xuất hiện quốc hiệu chính thức 'Việt Nam'; từ 1858 nổ ra các phong trào Cần Vương, Đông Du, Duy Tân chống thực dân Pháp.",
+          details: "Để lại Quần thể Di tích Cố đô Huế và truyền thống đấu tranh kiên cường bước sang thế kỷ XX."
+        },
+        {
+          id: "hien-dai-1945", year: "1945 – Nay", eraId: "hien-dai", eraLabel: "Độc Lập, Thống Nhất & Đổi Mới",
+          title: "Tuyên ngôn Độc lập 1945, Điện Biên Phủ 1954, Thống nhất 1975 & Đổi Mới 1986",
+          figures: "Hồ Chí Minh, Võ Nguyên Giáp, Nguyễn Văn Linh",
+          summary: "Khai sinh nước Việt Nam mới (2/9/1945), thắng lợi Điện Biên Phủ (1954), Đại thắng Mùa Xuân thống nhất đất nước (30/4/1975) và công cuộc Đổi Mới (1986).",
+          details: "Đưa Việt Nam từ chiến tranh đi lên hòa bình, thống nhất, phát triển kinh tế và hội nhập quốc tế sâu rộng.",
+          quote: "“Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập.”"
+        }
+      ],
+      figures: [
+        { name: "Hai Bà Trưng", era: "Thế kỷ I", role: "anh-hung", roleLabel: "Anh hùng giải phóng", bio: "Khởi nghĩa Hát Môn năm 40 đánh đuổi quân Đông Hán, mở đầu truyền thống bất khuất của phụ nữ Việt Nam." },
+        { name: "Ngô Quyền", era: "898 – 944", role: "anh-hung", roleLabel: "Tổ trung hưng", bio: "Đánh tan quân Nam Hán trên sông Bạch Đằng năm 938, chấm dứt hơn 1.000 năm Bắc thuộc." },
+        { name: "Đinh Tiên Hoàng", era: "924 – 979", role: "minh-quan", roleLabel: "Hoàng đế thống nhất", bio: "Dẹp loạn 12 sứ quân, lập nước Đại Cồ Việt (968) và đúc đồng tiền Thái Bình hưng bảo." },
+        { name: "Lý Thường Kiệt", era: "1019 – 1105", role: "danh-tuong", roleLabel: "Thái úy triều Lý", bio: "Chỉ huy phòng tuyến sông Như Nguyệt (1077) đánh bại quân Tống xâm lược." },
+        { name: "Trần Hưng Đạo", era: "1228 – 1300", role: "danh-tuong", roleLabel: "Quốc công Tiết chế", bio: "Lãnh đạo ba lần kháng chiến chống Nguyên – Mông toàn thắng, soạn Hịch tướng sĩ." },
+        { name: "Nguyễn Trãi", era: "1380 – 1442", role: "van-hoa", roleLabel: "Danh nhân văn hóa thế giới", bio: "Quân sư kiệt xuất của khởi nghĩa Lam Sơn, tác giả Bình Ngô đại cáo." },
+        { name: "Lê Thánh Tông", era: "1442 – 1497", role: "minh-quan", roleLabel: "Minh quân Hồng Đức", bio: "Đưa triều Lê Sơ đạt đỉnh cao thịnh trị cùng Bộ luật Hồng Đức và Hội Tao Đàn." },
+        { name: "Quang Trung", era: "1753 – 1792", role: "danh-tuong", roleLabel: "Anh hùng áo vải", bio: "Đánh tan quân Xiêm (1785) và đại phá 29 vạn quân Thanh mùa xuân Kỷ Dậu 1789." },
+        { name: "Hồ Chí Minh", era: "1890 – 1969", role: "anh-hung", roleLabel: "Anh hùng giải phóng dân tộc", bio: "Lãnh đạo Cách mạng Tháng Tám 1945 và đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam mới." }
+      ],
+      battles: [
+        { badge: "938 · Thủy chiến", title: "Trận Bạch Đằng (Ngô Quyền)", desc: "Đóng cọc gỗ bịt sắt lợi dụng thủy triều, tiêu diệt hoàn toàn thủy quân Nam Hán." },
+        { badge: "1077 · Phòng tuyến", title: "Phòng tuyến Như Nguyệt", desc: "Chặn đứng 10 vạn quân Tống dọc sông Cầu và vang lên bài thơ thần Nam quốc sơn hà." },
+        { badge: "1288 · Đại thủy chiến", title: "Chiến thắng Bạch Đằng lần 3", desc: "Trần Hưng Đạo nhấn chìm đoàn thuyền Ô Mã Nhi, đập tan mộng xâm lược của Nguyên – Mông." },
+        { badge: "1789 · Thần tốc", title: "Ngọc Hồi – Đống Đa", desc: "Quang Trung hành quân thần tốc đánh tan 29 vạn quân Thanh trong dịp Tết Kỷ Dậu." },
+        { badge: "1954 · Hiện đại", title: "Chiến dịch Điện Biên Phủ", desc: "56 ngày đêm hạ gục tập đoàn cứ điểm mạnh nhất Đông Dương của thực dân Pháp." }
+      ],
+      heritage: [
+        { badge: "Văn hóa Đông Sơn", title: "Trống Đồng Đông Sơn", desc: "Đỉnh cao nghệ thuật đúc đồng thời Hùng Vương, khắc họa mặt trời, chim Lạc và đời sống Việt cổ." },
+        { badge: "Di sản UNESCO", title: "Hoàng Thành Thăng Long & Văn Miếu", desc: "Trung tâm quyền lực ngàn năm và trường đại học đầu tiên Quốc Tử Giám (1076)." },
+        { badge: "Pháp điển cổ", title: "Bộ Luật Hồng Đức", desc: "722 điều luật tiến bộ thời Lê Sơ, đặc biệt chú trọng bảo vệ quyền lợi người phụ nữ." },
+        { badge: "Di sản UNESCO", title: "Cố Đô Huế & Nhã Nhạc Cung Đình", desc: "Quần thể kiến trúc kinh thành triều Nguyễn và âm nhạc bác học cung đình Việt Nam." }
+      ],
+      literature: [
+        { badge: "Thế kỷ XI", title: "Nam Quốc Sơn Hà", desc: "Khẳng định chủ quyền thiêng liêng bất khả xâm phạm của nước Việt.", quote: "“Nam quốc sơn hà Nam đế cư / Tiệt nhiên định phận tại thiên thư.”" },
+        { badge: "Năm 1284", title: "Hịch Tướng Sĩ (Trần Quốc Tuấn)", desc: "Áng văn chính luận khích lệ sĩ khí toàn quân trước giặc Nguyên – Mông.", quote: "“Ta thường tới bữa quên ăn, nửa đêm vỗ gối, ruột đau như cắt...”" },
+        { badge: "Năm 1428", title: "Bình Ngô Đại Cáo (Nguyễn Trãi)", desc: "Tổng kết thắng lợi Lam Sơn và khẳng định nền văn hiến Đại Việt.", quote: "“Như nước Đại Việt ta từ trước / Vốn xưng nền văn hiến đã lâu...”" },
+        { badge: "2/9/1945", title: "Tuyên Ngôn Độc Lập (Hồ Chí Minh)", desc: "Văn kiện lịch sử khai sinh nước Việt Nam Dân chủ Cộng hòa.", quote: "“Tất cả mọi người đều sinh ra có quyền bình đẳng...”" }
+      ],
+      quiz: [
+        { q: "Nhà nước đầu tiên do các Vua Hùng dựng nên có tên là gì?", options: ["Âu Lạc", "Văn Lang", "Đại Cồ Việt", "Vạn Xuân"], answer: 1, explain: "Các Vua Hùng dựng nước Văn Lang, đóng đô ở Phong Châu." },
+        { q: "Chiến thắng nào năm 938 chấm dứt hơn 1.000 năm Bắc thuộc?", options: ["Chi Lăng", "Như Nguyệt", "Bạch Đằng (Ngô Quyền)", "Đống Đa"], answer: 2, explain: "Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng năm 938." },
+        { q: "Ai đặt quốc hiệu Đại Cồ Việt năm 968?", options: ["Đinh Bộ Lĩnh", "Lê Hoàn", "Lý Công Uẩn", "Trần Thái Tông"], answer: 0, explain: "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, lên ngôi Hoàng đế và đặt quốc hiệu Đại Cồ Việt." },
+        { q: "Năm 1010, Lý Thái Tổ ban văn kiện nào để dời đô về Thăng Long?", options: ["Hịch tướng sĩ", "Chiếu dời đô", "Bình Ngô đại cáo", "Chiếu cầu hiền"], answer: 1, explain: "Chiếu dời đô năm 1010 chọn thành Đại La — đổi tên là Thăng Long — làm kinh đô." },
+        { q: "Trường đại học đầu tiên của Việt Nam thành lập năm 1076 tên là gì?", options: ["Quốc Tử Giám", "Thái Học Viện", "Sùng Văn Quán", "Văn Tân Đường"], answer: 0, explain: "Quốc Tử Giám được mở năm 1076 dưới triều vua Lý Nhân Tông." },
+        { q: "Tác giả của áng thiên cổ hùng văn 'Bình Ngô đại cáo' (1428) là ai?", options: ["Lê Lợi", "Nguyễn Trãi", "Lê Thánh Tông", "Ngô Sĩ Liên"], answer: 1, explain: "Nguyễn Trãi thay lời Lê Lợi soạn Bình Ngô đại cáo sau chiến thắng quân Minh." },
+        { q: "Hoàng đế Quang Trung đại phá 29 vạn quân Thanh vào dịp nào?", options: ["Tết Kỷ Dậu 1789", "Mùa xuân 1288", "Mùa thu 1427", "Tết Mậu Thân 1968"], answer: 0, explain: "Nghĩa quân Tây Sơn giải phóng Thăng Long vào mùng 5 Tết Kỷ Dậu 1789." },
+        { q: "Chiến thắng Điện Biên Phủ kết thúc kháng chiến chống Pháp diễn ra ngày nào?", options: ["2/9/1945", "7/5/1954", "30/4/1975", "19/8/1945"], answer: 1, explain: "Ngày 7/5/1954, quân ta giành thắng lợi quyết định tại Điện Biên Phủ." }
+      ]
+    };
+
+    let eraFilter = "all", query = "", roleFilter = "all", dualTab = "battles";
+    let qIdx = 0, qScore = 0, qDone = false;
+
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+    const $ = (id) => document.getElementById(id);
+
+    function renderEras() {
+      $("erasGrid").innerHTML = DATA.eras.map(e => `
+        <button class="card era-card" data-era="${e.id}">
+          <span class="tag">${e.period}</span>
+          <h3>${e.name}</h3>
+          <p>${e.summary}</p>
+        </button>
+      `).join("");
+      $("erasGrid").querySelectorAll(".era-card").forEach(btn => {
+        btn.onclick = () => {
+          eraFilter = btn.dataset.era;
+          renderPills(); renderTimeline();
+          $("dong-thoi-gian").scrollIntoView({ behavior: "smooth" });
+        };
+      });
+    }
+
+    function renderPills() {
+      const list = [{ id: "all", name: "Tất cả" }, ...DATA.eras];
+      $("eraPills").innerHTML = list.map(e => `
+        <button class="pill ${eraFilter === e.id ? "active" : ""}" data-id="${e.id}">${e.name}</button>
+      `).join("");
+      $("eraPills").querySelectorAll(".pill").forEach(b => {
+        b.onclick = () => { eraFilter = b.dataset.id; renderPills(); renderTimeline(); };
+      });
+    }
+
+    function renderTimeline() {
+      const q = norm(query.trim());
+      const items = DATA.events.filter(ev => {
+        if (eraFilter !== "all" && ev.eraId !== eraFilter) return false;
+        if (!q) return true;
+        return norm(`${ev.year} ${ev.title} ${ev.summary} ${ev.figures} ${ev.eraLabel}`).includes(q);
+      });
+      $("timelineCount").textContent = `Hiển thị ${items.length} / ${DATA.events.length} mốc lịch sử`;
+      $("timelineList").innerHTML = items.length ? items.map(ev => `
+        <article class="t-item">
+          <div class="t-meta">
+            <span class="year-badge">${ev.year}</span>
+            <span class="tag">${ev.eraLabel}</span>
+          </div>
+          <h3 style="font-family:Georgia,serif;margin:0 0 0.35rem;">${ev.title}</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.92rem;">${ev.summary}</p>
+          <div class="t-foot">
+            <span><strong>Nhân vật:</strong> ${ev.figures}</span>
+            <button class="detail-btn" data-ev="${ev.id}">Xem chi tiết</button>
+          </div>
+        </article>
+      `).join("") : `<div class="card"><p>Không tìm thấy sự kiện phù hợp.</p></div>`;
+
+      $("timelineList").querySelectorAll(".detail-btn").forEach(b => {
+        b.onclick = () => openModal(b.dataset.ev);
+      });
+    }
+
+    function openModal(id) {
+      const ev = DATA.events.find(x => x.id === id);
+      if (!ev) return;
+      $("modalBody").innerHTML = `
+        <div class="t-meta">
+          <span class="year-badge">${ev.year}</span>
+          <span class="tag">${ev.eraLabel}</span>
+        </div>
+        <h2 style="font-family:Georgia,serif;margin:0.4rem 0 0.6rem;">${ev.title}</h2>
+        <p><strong>Nhân vật tiêu biểu:</strong> ${ev.figures}</p>
+        <p>${ev.details}</p>
+        ${ev.quote ? `<blockquote>${ev.quote}</blockquote>` : ""}
+      `;
+      $("modalBg").hidden = false;
+    }
+
+    function renderFigures() {
+      const list = roleFilter === "all" ? DATA.figures : DATA.figures.filter(f => f.role === roleFilter);
+      $("figuresGrid").innerHTML = list.map(f => `
+        <article class="card">
+          <span class="tag">${f.era} · ${f.roleLabel}</span>
+          <h3>${f.name}</h3>
+          <p>${f.bio}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderDual() {
+      $("dualGrid").innerHTML = DATA[dualTab].map(x => `
+        <article class="dark-card">
+          <span class="tag">${x.badge}</span>
+          <h3>${x.title}</h3>
+          <p>${x.desc}</p>
+          ${x.quote ? `<blockquote>${x.quote}</blockquote>` : ""}
+        </article>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const total = DATA.quiz.length;
+      if (qIdx >= total) {
+        const rank = qScore >= 7 ? "Trạng Nguyên Quốc Sử" : qScore >= 5 ? "Cử Nhân Sử Học" : "Sử Gia Tập Sự";
+        $("quizBox").innerHTML = `
+          <div style="text-align:center;">
+            <span class="tag">${rank}</span>
+            <h3 style="font-family:Georgia,serif;font-size:1.8rem;margin:0.5rem 0;">Điểm của bạn: ${qScore} / ${total}</h3>
+            <p style="color:var(--muted);">Cảm ơn bạn đã khám phá lịch sử Việt Nam!</p>
+            <button class="btn btn-primary" id="retryQuiz">Làm lại</button>
+          </div>
+        `;
+        $("retryQuiz").onclick = () => { qIdx = 0; qScore = 0; qDone = false; renderQuiz(); };
+        return;
+      }
+      const q = DATA.quiz[qIdx];
+      $("quizBox").innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--muted);margin-bottom:0.6rem;">
+          <span>Câu ${qIdx + 1} / ${total}</span><span>Điểm: ${qScore}</span>
+        </div>
+        <h3 style="font-family:Georgia,serif;margin:0 0 0.8rem;">${q.q}</h3>
+        <div class="quiz-opts">
+          ${q.options.map((o, i) => `<button class="q-opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+        </div>
+        <div class="q-feedback" id="qFb" hidden></div>
+        <div style="text-align:right;margin-top:0.9rem;">
+          <button class="btn btn-primary" id="qNext" hidden>${qIdx === total - 1 ? "Xem kết quả" : "Câu tiếp theo →"}</button>
+        </div>
+      `;
+      const btns = $("quizBox").querySelectorAll(".q-opt");
+      btns.forEach(b => {
+        b.onclick = () => {
+          if (qDone) return;
+          qDone = true;
+          const chosen = Number(b.dataset.i);
+          const ok = chosen === q.answer;
+          if (ok) qScore++;
+          btns.forEach((x, i) => {
+            x.disabled = true;
+            if (i === q.answer) x.classList.add("correct");
+            else if (i === chosen) x.classList.add("wrong");
+          });
+          $("qFb").hidden = false;
+          $("qFb").innerHTML = `<strong>${ok ? "Chính xác!" : "Chưa đúng."}</strong> ${q.explain}`;
+          $("qNext").hidden = false;
+        };
+      });
+      $("qNext").onclick = () => { qIdx++; qDone = false; renderQuiz(); };
+    }
+
+    $("searchInput").oninput = (e) => { query = e.target.value; renderTimeline(); };
+    $("modalClose").onclick = () => { $("modalBg").hidden = true; };
+    $("modalBg").onclick = (e) => { if (e.target === $("modalBg")) $("modalBg").hidden = true; };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("modalBg").hidden = true; });
+
+    $("figureTabs").querySelectorAll(".pill").forEach(b => {
+      b.onclick = () => {
+        roleFilter = b.dataset.role;
+        $("figureTabs").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
+        renderFigures();
+      };
+    });
+
+    $("dualTabs").querySelectorAll(".pill").forEach(b => {
+      b.onclick = () => {
+        dualTab = b.dataset.panel;
+        $("dualTabs").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
+        renderDual();
+      };
+    });
+
+    renderEras(); renderPills(); renderTimeline(); renderFigures(); renderDual(); renderQuiz();
+  </script>
+</body>
+</html>
